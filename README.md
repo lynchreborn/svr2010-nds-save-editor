@@ -4,7 +4,7 @@ A Windows save editor for **WWE SmackDown vs. Raw 2010** on the Nintendo DS (US 
 `.dsv` saves and raw 8 KB `.sav` saves (3DS with TWiLight Menu++, flashcarts), lets you edit them with dropdowns
 and limits that match the game's own menus, and writes them back with every checksum recomputed.
 
-Built on `svr_save.py`, the save-format research tool from the same project. Anything the editor doesn't
+Built on `svr_save.py`, the save-format research tool. Anything the editor doesn't
 understand yet is written back byte for byte.
 
 ## Features
@@ -25,8 +25,7 @@ Also:
 
 ### What isn't editable (on purpose)
 Story progress (chapter, week, day, events, training points, gym rankings, the four hidden health values) is
-shown but can't be changed: editing it by hand moves the calendar without the story events and gives saves the
-game doesn't expect. Bytes whose meaning isn't known yet are kept exactly as they were. See
+shown but can't be changed: editing it by hand moves the calendar without the story events and gives saves the game doesn't expect. Bytes whose meaning isn't known yet are kept exactly as they were. See
 the project's save format notes (`svr2010_save_format.md`) for the full list.
 
 ## Download and run
@@ -76,15 +75,6 @@ python -m pip install -r requirements-build.txt
 python -m PyInstaller --noconfirm --clean SvR2010SaveEditor.spec
 ```
 
-### Releasing
-1. Bump `APP_VERSION` in `svr_editor/version.py`.
-2. Commit, then tag and push: `git tag v0.2.0 && git push origin v0.2.0`.
-3. GitHub Actions builds the exe on Windows and creates the release with the zip attached
-   (`.github/workflows/build.yml`). Every push to `main` also produces a downloadable build under *Actions*.
-
-The in-app update check reads this repository's latest release through the GitHub API. **It only works while
-the repository (and its releases) are public**; on a private repo it reports that no release was found.
-
 ## Updating `svr_save.py`
 
 The editor loads `lib/svr_save.py` when it starts, so a newer version can be dropped into `lib/` (next to the
@@ -95,27 +85,11 @@ the library is newer than the version it was tested with.
 
 | File | What it is |
 |---|---|
-| `.json` | The same format as `svr_save.py --export-caw`: readable and editable by hand, works across versions (v6-v10 import) |
+| `.json` | The same format as `svr_save.py --export-caw`: readable and editable by hand |
 | `.cas` | The raw 384-byte CAW record, exactly as the game stores it. Checked on import (stats, brand, body type, height, entrance and music must be in range) |
 
 Importing into a Story save asks whether to use the imported superstar's attributes or keep the Story save's
 trained ones.
-
-## Tests
-
-```
-python -m unittest discover tests -v
-```
-
-The tests need sample saves, which aren't in the repo. Put `.dsv` / `.sav` files in `tests/samples/` (it's
-git-ignored) or point `SVR_SAMPLES` at a folder. They check:
-- every sample opens and saves back byte for byte, both through the backend and through the whole UI (all pages
-  and tabs built);
-- edits made through the widgets land in the right bytes, with valid checksums;
-- `.sav` ↔ `.dsv` conversion, superstar `.cas` / `.json` export and import, backups, and that bad values block a save.
-
-`tests/test_ui_headless.py` runs the real UI code against a small Tkinter stand-in (`tests/tkstub`), so it runs
-without a display. It checks logic, not looks.
 
 ## Project layout
 
