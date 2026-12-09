@@ -1,0 +1,24 @@
+# Python / build output
+__pycache__/
+*.py[cod]
+build/
+dist/
+.venv/
+venv/
+
+# Game data and personal saves: never commit ROMs or saves
+*.nds
+*.dsv
+*.sav
+*.bak
+*.tmp
+tests/samples/
+
+# Exported superstars from testing (commit deliberately with git add -f if wanted)
+*.cas
+
+# Editor / OS junk
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
