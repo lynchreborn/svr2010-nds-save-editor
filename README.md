@@ -4,6 +4,8 @@ A Windows save editor for **WWE SmackDown vs. Raw 2010** on the Nintendo DS (US 
 `.dsv` saves and raw 8 KB `.sav` saves (3DS with TWiLight Menu++, flashcarts, MelonDS), lets you edit them with dropdowns
 and limits that match the game's own menus, and writes them back with every checksum recomputed.
 
+Two .cas samples (The Fiend and Ryback) are available in /cas_samples/ folder of this repository.
+
 Built on `svr_save.py`, the save-format research tool. Anything the editor doesn't
 understand yet is written back byte for byte.
 
