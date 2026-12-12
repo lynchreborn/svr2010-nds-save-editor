@@ -26,7 +26,7 @@ def fonts(root):
     fam = next((f for f in (FONT_FAMILY, "Segoe UI", "Helvetica", "Arial") if f in fams), "TkDefaultFont")
     return {
         "body": (fam, 10), "bold": (fam, 10, "bold"), "small": (fam, 9), "title": (fam, 20, "bold"),
-        "h2": (fam, 13, "bold"), "brand": (fam, 17, "bold"), "nav": (fam, 11),
+        "h2": (fam, 13, "bold"), "brand": (fam, 17, "bold"), "nav": (fam, 12, "bold"),
     }
 
 

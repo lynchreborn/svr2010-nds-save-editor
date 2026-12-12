@@ -1,7 +1,7 @@
 # SvR 2010 DS Save Editor
 
 A Windows save editor for **WWE SmackDown vs. Raw 2010** on the Nintendo DS (US version, CXUE). It opens DeSmuME
-`.dsv` saves and raw 8 KB `.sav` saves (3DS with TWiLight Menu++, flashcarts), lets you edit them with dropdowns
+`.dsv` saves and raw 8 KB `.sav` saves (3DS with TWiLight Menu++, flashcarts, MelonDS), lets you edit them with dropdowns
 and limits that match the game's own menus, and writes them back with every checksum recomputed.
 
 Built on `svr_save.py`, the save-format research tool. Anything the editor doesn't

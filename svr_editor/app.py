@@ -84,7 +84,11 @@ class App:
         r.columnconfigure(1, weight=1)
         r.rowconfigure(0, weight=1)
 
-        side = tk.Frame(r, bg=T.SIDEBAR, width=232)
+        try:                                                # follow Windows display scaling
+            dpi_scale = max(1.0, r.winfo_fpixels("1i") / 96.0)
+        except Exception:
+            dpi_scale = 1.0
+        side = tk.Frame(r, bg=T.SIDEBAR, width=int(240 * dpi_scale))
         side.grid(row=0, column=0, sticky="ns")
         side.pack_propagate(False)
         tk.Label(side, text="SvR 2010 DS", bg=T.SIDEBAR, fg=T.TEXT, font=self.fonts["brand"], anchor="w").pack(
@@ -241,7 +245,7 @@ class App:
         if self.welcome is None:
             self.welcome = ttk.Frame(self.host)
             sec = Section(self.welcome, "Open a save",
-                          "Supports DeSmuME .dsv files and raw 8 KB .sav files (3DS / TWiLight Menu++, flashcarts). "
+                          "Supports DeSmuME .dsv files and raw 8 KB .sav files (3DS / TWiLight Menu++, flashcarts, MelonDS). "
                           "Your original file is never changed unless you choose Save, and a backup is kept "
                           "the first time it's overwritten.").pack()
             ttk.Button(sec.body, text="Open save file...", style="Accent.TButton", command=self.open_file).pack(anchor="w")
