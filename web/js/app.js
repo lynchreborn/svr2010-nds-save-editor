@@ -2,7 +2,8 @@
 import { startEngine, EngineError } from "./engine.js";
 import { el, button, section, dialog, info, error, confirm, pickFile, download, b64ToBytes, bytesToB64,
   isModalOpen } from "./ui.js";
-import { APP_NAME, APP_VERSION, REPO_URL, RELEASES_URL, CREDITS, FS_ACCESS, SAVE_TYPES, settings } from "./config.js";
+import { APP_NAME, APP_VERSION, REPO_URL, RELEASES_URL, CREDITS, FS_ACCESS, SAVE_TYPES, IS_PHONE, PHONE_SAVE_NOTE,
+  settings } from "./config.js";
 import { buildMain } from "./pages/main.js";
 import { buildCards } from "./pages/cards.js";
 import { buildCaws } from "./pages/caw.js";
@@ -198,7 +199,7 @@ class App {
       "Supports DeSmuME .dsv files and raw 8 KB .sav files (3DS / TWiLight Menu++, flashcarts, MelonDS). " +
       "Everything happens in your browser: your save never leaves this device. " +
       (FS_ACCESS ? "Save writes back to the file you opened (you're asked first); Save As makes a new file."
-        : "Edited saves are downloaded as a new file, so your original is never changed."));
+        : IS_PHONE ? PHONE_SAVE_NOTE : "Edited saves are downloaded as a new file, so your original is never changed."));
     s.body.append(button("Open save file...", () => this.openFile(), "accent"));
     section(w, "Tips",
       "Every section is in the " + (window.matchMedia("(max-width: 820px)").matches ? "☰ menu" : "sidebar") +
@@ -421,7 +422,12 @@ class App {
     this.dropPages();
     this.showPage(keep);
     this.updateTitle();
-    this.status(`${how} ${name} (${fmt === "dsv" ? "DeSmuME .dsv" : "raw .sav"}), checksums updated`, out.notes);
+    this.status(`${how} ${name} (${fmt === "dsv" ? "DeSmuME .dsv" : "raw .sav"}), checksums updated` +
+      (how === "Downloaded" && IS_PHONE ? ". Copy it over your original save to use it" : ""), out.notes);
+    if (how === "Downloaded" && IS_PHONE && !this.phoneTipShown) {
+      this.phoneTipShown = true;                 // once per visit
+      await info("Saved to Downloads", `${name} is in your Downloads folder.\n\n${PHONE_SAVE_NOTE}`);
+    }
     return true;
   }
 

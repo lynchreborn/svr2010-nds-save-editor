@@ -1,6 +1,6 @@
 // About & Settings: credits, the desktop version, moves.csv choice, technical info. Twin of pages/about.py.
 import { el, button, section, kv, pickFile, error } from "../ui.js";
-import { APP_NAME, APP_VERSION, CREDITS, REPO_URL, RELEASES_URL, FS_ACCESS, settings } from "../config.js";
+import { APP_NAME, APP_VERSION, CREDITS, REPO_URL, RELEASES_URL, FS_ACCESS, IS_PHONE, PHONE_SAVE_NOTE, settings } from "../config.js";
 import { PYODIDE_VERSION } from "../engine.js";
 
 export function buildAbout(page, app) {
@@ -23,9 +23,9 @@ export function buildAbout(page, app) {
   s.body.append(el("div", {}, FS_ACCESS
     ? "This browser can write files directly: Save writes back into the file you opened (it asks the first time and " +
       "offers to download a backup), and Save As / Export open a normal save dialog."
+    : IS_PHONE ? PHONE_SAVE_NOTE
     : "This browser saves by downloading: Save and Save As download the edited save as a new file (usually into " +
-      "your Downloads folder) and your original stays as it was. On a phone, copy the downloaded file to where your " +
-      "emulator or 3DS reads saves."));
+      "your Downloads folder) and your original stays as it was. Copy it over the original to use it."));
 
   s = section(page, "Names (moves.csv)", "Move, entrance and music names come from moves.csv. The bundled one is " +
     "used unless you pick your own (made by svr_tables.py dump). It's kept in this browser and takes effect the next " +
