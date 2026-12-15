@@ -1,0 +1,14 @@
+{
+  "name": "SvR 2010 DS Save Editor",
+  "short_name": "SvR 2010 Saves",
+  "description": "Save editor for WWE SmackDown vs. Raw 2010 on the Nintendo DS",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0A0F1C",
+  "theme_color": "#0A0F1C",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

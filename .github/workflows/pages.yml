@@ -1,0 +1,56 @@
+# Publishes the web version (web/ + lib/ + the editor's backend.py) to GitHub Pages.
+# Runs only for pushes to main, so work on other branches (like `web`) is never published.
+name: Web version (GitHub Pages)
+
+on:
+  push:
+    branches: [main]
+    paths: ["web/**", "lib/**", "svr_editor/backend.py", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Tests (the web editor's Python side)
+        run: python -m unittest tests.test_web_api -v
+
+      - name: Assemble the site
+        run: |
+          mkdir -p _site/svr_editor
+          cp -r web/. _site/
+          rm -f _site/serve_local.py
+          cp -r lib _site/lib
+          cp svr_editor/__init__.py svr_editor/backend.py _site/svr_editor/
+          touch _site/.nojekyll
+          find _site -name "__pycache__" -prune -exec rm -rf {} +
+          ls -R _site | head -50
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

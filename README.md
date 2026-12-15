@@ -48,6 +48,21 @@ SvR2010SaveEditor/
 Windows SmartScreen may warn about an unknown publisher because the exe isn't code-signed. Choose
 *More info > Run anyway*. You can also drag a save file onto the exe to open it.
 
+## Web version (phones, Mac, Linux)
+
+**https://lynchreborn.github.io/svr2010-nds-save-editor/** runs the same editor in a browser, on any device.
+It runs the same `svr_save.py` as the desktop app (through [Pyodide](https://pyodide.org), Python compiled
+to WebAssembly), so it reads and writes saves exactly the same way. Your save never leaves your device.
+
+- Every section and feature of the desktop app, including Created Superstar `.json` / `.cas` import and export.
+- The first visit downloads the Python runtime (about 13 MB); after that it's cached.
+- Chrome and Edge on a computer can save straight back into the file you opened. Other browsers, and
+  phones, download the edited save as a new file (your original stays as it was).
+- On a phone, *Add to Home Screen* keeps it one tap away.
+
+To test the web version on your own PC, run `run_web_locally.bat` (or `python web/serve_local.py`) and
+open `http://localhost:8000/web/`. The window shows the address to use from a phone on the same Wi-Fi.
+
 ## Run from source
 
 Double-click `run_from_source.bat`. It looks for Python 3.9+ (3.13 recommended) and, if there isn't one,
@@ -106,9 +121,10 @@ svr_editor/
   settings.py, updater.py, version.py
 lib/                       svr_save.py, svr_tables.py, moves.csv
 assets/                    icon
-tests/                     backend + headless UI tests
+web/                       the web version: index.html, css/, js/ (pages), py/web_api.py, serve_local.py
+tests/                     backend, headless UI and web tests
 SvR2010SaveEditor.spec     PyInstaller build
-build.bat, run_from_source.bat
+build.bat, run_from_source.bat, run_web_locally.bat
 ```
 
 ## Credits
