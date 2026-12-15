@@ -58,7 +58,7 @@ class MainPage(ttk.Frame):
         sec = Section(f, "Created Superstars").pack()
         used = [n for _, n in sm["caws"] if n is not None]
         self._kv(sec.body, [("Created", f"{len(used)} of 3")] +
-                 [(f"Original {slot}", name if name is not None else "empty") for slot, name in sm["caws"]])
+                 [(f"Slot {slot}", name if name is not None else "empty") for slot, name in sm["caws"]])
 
         sec = Section(f, "Cards (main collection)").pack()
         c = sm["cards"]

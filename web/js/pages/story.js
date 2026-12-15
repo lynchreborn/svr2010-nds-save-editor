@@ -37,7 +37,7 @@ class StorySlotView {
     this.info = info;
 
     const s = section(f, "Editable", "Money, the Story superstar's attributes (training raises these, not the " +
-      "Original's) and main health.");
+      "Created Superstar's) and main health.");
     const money = new IntField(0, 0xFFFFFFFF, { value: p.money, cls: "w-money", label: "Money",
       onChange: (v) => { this.slot().progress.money = v; app.changed(); } });
     const stats = {};

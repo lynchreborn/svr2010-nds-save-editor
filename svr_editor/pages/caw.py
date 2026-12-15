@@ -1,4 +1,4 @@
-"""Created Superstar (CAW) editor. One CawEditor per CAW record: the 3 Originals and the 3 Story CAWs."""
+"""Created Superstar (CAW) editor. One CawEditor per CAW record: the 3 Created Superstar slots and the 3 Story CAWs."""
 import copy
 import os
 import tkinter as tk
@@ -431,7 +431,7 @@ class CawSlotView(ttk.Frame):
 
     def title(self):
         c = self.caw()
-        base = f"Original {self.n + 1}" if self.kind == "original" else f"Story save {self.n + 1}"
+        base = f"Slot {self.n + 1}" if self.kind == "original" else f"Story save {self.n + 1}"
         return f"{base}  -  {c.get('name') or '(no name)'}" if c else f"{base}  -  empty"
 
     def build(self):
@@ -518,7 +518,7 @@ class CawSlotView(ttk.Frame):
 
 
 class CawPage(ttk.Frame):
-    """the Created Superstars page: Original 1-3 as tabs"""
+    """the Created Superstars page: Slot 1-3 as tabs"""
 
     def __init__(self, parent, app):
         super().__init__(parent, style="TFrame")
@@ -528,7 +528,7 @@ class CawPage(ttk.Frame):
         self.nb.pack(fill="both", expand=True)
         for n in range(3):
             s = app.doc.model["caw_slots"][n]
-            label = f"Original {n + 1}" + (f": {s.get('name')}" if s.get("in_use") else " (empty)")
+            label = f"Slot {n + 1}" + (f": {s.get('name')}" if s.get("in_use") else " (empty)")
             self.nb.add_lazy(label, lambda f, n=n: self._build(f, n))
 
     def _build(self, frame, n):
@@ -542,4 +542,4 @@ class CawPage(ttk.Frame):
 
     def refresh_tab(self, n):
         s = self.app.doc.model["caw_slots"][n]
-        self.nb.tab(n, text=f"Original {n + 1}" + (f": {s.get('name')}" if s.get("in_use") else " (empty)"))
+        self.nb.tab(n, text=f"Slot {n + 1}" + (f": {s.get('name')}" if s.get("in_use") else " (empty)"))

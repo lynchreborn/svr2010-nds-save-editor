@@ -23,7 +23,7 @@ log = logging.getLogger("svr_editor")
 PAGES = [
     ("main", "Main", "Player record and an overview of the save"),
     ("cards", "Cards (Main)", "The main card collection: Match, Extras and Profile cards"),
-    ("caws", "Created Superstars", "Original 1-3: look, attributes, entrance, music and moves"),
+    ("caws", "Created Superstars", "Slot 1-3: look, attributes, entrance, music and moves"),
     ("story", "Story Mode", "Story saves 1-3: money, attributes, health, Story cards and the Story superstar"),
     ("about", "About & Settings", "Credits, updates and settings"),
 ]

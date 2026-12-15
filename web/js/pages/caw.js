@@ -1,4 +1,4 @@
-// Created Superstar (CAW) editor: the 3 Originals and the 3 Story superstars. Twin of pages/caw.py, with the
+// Created Superstar (CAW) editor: the 3 Created Superstar slots and the 3 Story superstars. Twin of pages/caw.py, with the
 // same rules (Part 1 / Part 2 filter, Metallic hint, card-lock labels) and the same .json / .cas files.
 import { el, button, section, IntField, Choice, TextField, Tabs, dialog, error, confirm, pickFile, b64ToBytes,
   bytesToB64, titleCase } from "../ui.js";
@@ -345,7 +345,7 @@ export class CawSlotView {
 
   title() {
     const c = this.caw();
-    const base = this.kind === "original" ? `Original ${this.n + 1}` : `Story save ${this.n + 1}`;
+    const base = this.kind === "original" ? `Slot ${this.n + 1}` : `Story save ${this.n + 1}`;
     return c ? `${base}  -  ${c.name || "(no name)"}` : `${base}  -  empty`;
   }
 
@@ -448,7 +448,7 @@ export class CawSlotView {
 
 export function buildCaws(page, app) {
   const tabs = new Tabs(page, "caws");
-  const label = (n) => { const s = app.doc.model.caw_slots[n]; return `Original ${n + 1}` + (s.in_use ? `: ${s.name}` : " (empty)"); };
+  const label = (n) => { const s = app.doc.model.caw_slots[n]; return `Slot ${n + 1}` + (s.in_use ? `: ${s.name}` : " (empty)"); };
   for (let n = 0; n < 3; n++) tabs.add(label(n), (panel) => new CawSlotView(panel, app, "original", n));
   tabs.finish();
   return { refreshTab: (n) => tabs.setTitle(n, label(n)) };

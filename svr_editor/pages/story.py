@@ -41,7 +41,7 @@ class StorySlotView(ttk.Frame):
 
         with ch.quiet():
             sec = Section(f, "Editable", "Money, the Story superstar's attributes (training raises these, not the "
-                                         "Original's) and main health.").pack()
+                                         "Created Superstar's) and main health.").pack()
             g = sec.body
             ttk.Label(g, text="Money ($)", style="Panel.TLabel").grid(row=0, column=0, sticky="w", pady=4, padx=(0, 14))
             money = IntField(g, 0, 0xFFFFFFFF, ch, width=12)

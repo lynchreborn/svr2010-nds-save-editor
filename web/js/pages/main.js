@@ -42,7 +42,7 @@ export function buildMain(page, app) {
 
     sec = section(overview, "Created Superstars");
     const used = sm.caws.filter(([, n]) => n !== null).length;
-    kv(sec.body, [["Created", `${used} of 3`], ...sm.caws.map(([slot, name]) => [`Original ${slot}`, name !== null ? name : "empty"])]);
+    kv(sec.body, [["Created", `${used} of 3`], ...sm.caws.map(([slot, name]) => [`Slot ${slot}`, name !== null ? name : "empty"])]);
 
     sec = section(overview, "Cards (main collection)");
     const c = sm.cards;

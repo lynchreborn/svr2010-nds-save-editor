@@ -168,7 +168,7 @@ class WebUI(unittest.TestCase):
         pg.click(".crow:has-text('Submission Escape') >> visible=true >> input[type=checkbox] >> nth=1")
         # Created Superstar 1: name, brand, a move, an upper body item
         self.nav(pg, "Created Superstars")
-        pg.click(".tab:has-text('Original 1') >> visible=true")
+        pg.click(".tab:has-text('Slot 1') >> visible=true")
         pg.click(".tab:has-text('Profile') >> visible=true")
         pg.fill("input[aria-label=Name] >> visible=true", "WEBTEST")
         pg.select_option("select[aria-label=Brand] >> visible=true", label="SmackDown")
@@ -219,7 +219,7 @@ class WebUI(unittest.TestCase):
         pg = self.page()
         self.open(pg, FULL)
         self.nav(pg, "Created Superstars")
-        pg.click(".tab:has-text('Original 2') >> visible=true")
+        pg.click(".tab:has-text('Slot 2') >> visible=true")
         for fmt in ("cas", "json"):
             pg.click(".slotbar .btn:has-text('Export...') >> visible=true")
             pg.select_option(".modal select", fmt)
@@ -231,8 +231,8 @@ class WebUI(unittest.TestCase):
             if fmt == "cas":
                 self.assertEqual(len(read(p)), 384)
                 exported_cas = p
-        # import a .cas over Original 3 (asks to replace)
-        pg.click(".tab:has-text('Original 3') >> visible=true")
+        # import a .cas over Slot 3 (asks to replace)
+        pg.click(".tab:has-text('Slot 3') >> visible=true")
         with pg.expect_file_chooser() as fc:
             pg.click(".slotbar .btn:has-text('Import...') >> visible=true")
         fc.value.set_files(CAS[0])
